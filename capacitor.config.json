@@ -1,0 +1,12 @@
+{
+  "appId": "br.com.direitoemrede.app",
+  "appName": "Direito em Rede",
+  "webDir": "public",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}

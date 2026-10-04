@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#12343b">
+    <meta
+      name="description"
+      content="Informação, acolhimento e indicadores anônimos para tornar o ambiente digital mais seguro."
+    >
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <title>Direito em Rede | Proteção digital</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+    <header class="site-header" id="topo">
+      <a class="brand" href="#topo" aria-label="Direito em Rede - início">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M24 4 41 13v22L24 44 7 35V13L24 4Z"></path>
+          <path d="m15 24 6 6 12-13"></path>
+        </svg>
+        <span>Direito <strong>em Rede</strong></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegação principal">
+        <a href="#entenda">Entenda</a>
+        <a href="#relatar">Relato anônimo</a>
+        <a href="#painel">Painel</a>
+        <a href="#apoio">Busque apoio</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="button button-quiet connection-button" id="connection-button" type="button" hidden>
+          Conexão
+        </button>
+        <button class="button button-quiet install-button" id="install-button" type="button" hidden>
+          Instalar app
+        </button>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy reveal">
+          <p class="eyebrow"><span></span>Tema Integrador V · ODS 16</p>
+          <h1 id="hero-title">Seus direitos também <em>vivem online.</em></h1>
+          <p class="hero-lead">
+            Informação para reconhecer violações, caminhos seguros para buscar ajuda e dados anônimos
+            para transformar o ambiente digital.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#relatar">Registrar experiência</a>
+            <a class="text-link" href="#entenda">Conhecer meus direitos <span aria-hidden="true">→</span></a>
+          </div>
+          <ul class="trust-list" aria-label="Compromissos de privacidade">
+            <li><strong>0</strong> dados de contato</li>
+            <li><strong>100%</strong> respostas agregadas</li>
+            <li><strong>ODS 16</strong> como direção</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual reveal reveal-delay" aria-label="Ilustração sobre proteção digital">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="signal-card signal-card-main">
+            <span class="signal-label">REDE DE PROTEÇÃO</span>
+            <div class="shield-visual" aria-hidden="true">
+              <svg viewBox="0 0 120 140">
+                <path d="M60 7 108 27v39c0 31-19 55-48 67C31 121 12 97 12 66V27L60 7Z"></path>
+                <path d="m38 68 14 15 31-35"></path>
+              </svg>
+            </div>
+            <p>Privacidade é um direito, não uma configuração escondida.</p>
+          </div>
+          <div class="signal-card signal-card-float top-card">
+            <span class="pulse-dot"></span>
+            <div><strong>Escute</strong><small>sem identificar</small></div>
+          </div>
+          <div class="signal-card signal-card-float bottom-card">
+            <strong>Dados que geram ação</strong>
+            <div class="mini-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="manifesto-strip" aria-label="Propósito do aplicativo">
+        <p>Reconhecer</p><span>·</span><p>Registrar</p><span>·</span><p>Conscientizar</p><span>·</span><p>Transformar</p>
+      </section>
+
+      <section class="section rights-section" id="entenda" aria-labelledby="rights-title">
+        <div class="section-heading reveal">
+          <p class="eyebrow"><span></span>Comece pelo essencial</p>
+          <h2 id="rights-title">A internet não é uma terra <em>sem direitos.</em></h2>
+          <p>O que vale fora da tela continua valendo dentro dela. Conhecer é o primeiro passo para se proteger.</p>
+        </div>
+
+        <div class="rights-grid">
+          <article class="right-card right-card-coral reveal">
+            <span class="card-number">01</span>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 21V9h30v23H21l-8 7v-7H9V21Z"></path><path d="M16 17h16M16 23h10"></path></svg>
+            <h3>Liberdade com respeito</h3>
+            <p>Expressar opiniões sem sofrer censura arbitrária, ameaças, discriminação ou discurso de ódio.</p>
+          </article>
+          <article class="right-card right-card-blue reveal reveal-delay-short">
+            <span class="card-number">02</span>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 21v-5a10 10 0 0 1 20 0v5"></path><rect x="9" y="21" width="30" height="20" rx="4"></rect><path d="M24 29v6"></path></svg>
+            <h3>Privacidade e dados</h3>
+            <p>Saber como seus dados são usados, escolher quando compartilhá-los e exigir proteção adequada.</p>
+          </article>
+          <article class="right-card right-card-yellow reveal">
+            <span class="card-number">03</span>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 40 12v13c0 10-6 16-16 20C14 41 8 35 8 25V12l16-7Z"></path><path d="m17 25 5 5 10-12"></path></svg>
+            <h3>Segurança digital</h3>
+            <p>Usar serviços protegidos e receber apoio diante de fraudes, invasões, assédio ou outros ataques.</p>
+          </article>
+          <article class="right-card right-card-mint reveal reveal-delay-short">
+            <span class="card-number">04</span>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"></circle><path d="M6 24h36M24 6c6 5 9 11 9 18s-3 13-9 18c-6-5-9-11-9-18s3-13 9-18Z"></path></svg>
+            <h3>Acesso e inclusão</h3>
+            <p>Participar da vida digital com acessibilidade, informação e oportunidades, sem exclusão.</p>
+          </article>
+        </div>
+
+        <div class="action-route reveal">
+          <div class="route-intro">
+            <p class="eyebrow light"><span></span>Se algo acontecer</p>
+            <h3>Respire. Preserve. Procure apoio.</h3>
+            <p>Uma resposta cuidadosa ajuda a reduzir danos e mantém opções abertas.</p>
+          </div>
+          <ol class="route-steps">
+            <li><span>1</span><div><strong>Preserve evidências</strong><p>Guarde links, datas e capturas de tela sem espalhar o conteúdo.</p></div></li>
+            <li><span>2</span><div><strong>Proteja suas contas</strong><p>Troque senhas, ative a verificação em duas etapas e revise acessos.</p></div></li>
+            <li><span>3</span><div><strong>Use canais confiáveis</strong><p>Denuncie na plataforma e busque orientação oficial quando necessário.</p></div></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section report-section" id="relatar" aria-labelledby="report-title">
+        <div class="report-layout">
+          <div class="report-copy reveal">
+            <p class="eyebrow"><span></span>Pesquisa anônima</p>
+            <h2 id="report-title">Sua experiência pode revelar um <em>padrão.</em></h2>
+            <p>
+              Nenhuma resposta identifica você. As informações serão usadas somente em análises coletivas
+              para a prática extensionista.
+            </p>
+            <div class="privacy-seal">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 40 12v13c0 10-6 16-16 20C14 41 8 35 8 25V12l16-7Z"></path><path d="M17 24h14M24 17v14"></path></svg>
+              <div><strong>Privacidade por princípio</strong><span>Não informe nomes, perfis, endereços ou contatos.</span></div>
+            </div>
+            <p class="fine-print">Este registro acadêmico não substitui uma denúncia oficial.</p>
+          </div>
+
+          <div class="form-shell reveal reveal-delay">
+            <div class="form-progress" aria-label="Progresso do formulário">
+              <div class="progress-track"><span id="progress-fill"></span></div>
+              <ol>
+                <li class="active" data-progress-step="1"><span>1</span>Experiência</li>
+                <li data-progress-step="2"><span>2</span>Hábitos</li>
+                <li data-progress-step="3"><span>3</span>Apoio</li>
+              </ol>
+            </div>
+
+            <form id="report-form" novalidate>
+              <fieldset class="form-step" data-step="1">
+                <legend>O que aconteceu?</legend>
+                <p class="field-help">Escolha a categoria que mais se aproxima da experiência.</p>
+                <div class="choice-grid violation-grid" data-required-group="violationType">
+                  <label class="choice-card"><input type="radio" name="violationType" value="privacidade"><span>Violação de privacidade</span></label>
+                  <label class="choice-card"><input type="radio" name="violationType" value="cyberbullying"><span>Cyberbullying ou assédio</span></label>
+                  <label class="choice-card"><input type="radio" name="violationType" value="ciberataque"><span>Ciberataque</span></label>
+                  <label class="choice-card"><input type="radio" name="violationType" value="discurso-odio"><span>Discurso de ódio</span></label>
+                  <label class="choice-card"><input type="radio" name="violationType" value="liberdade-expressao"><span>Restrição de expressão</span></label>
+                  <label class="choice-card"><input type="radio" name="violationType" value="exclusao-digital"><span>Exclusão digital</span></label>
+                  <label class="choice-card"><input type="radio" name="violationType" value="fraude"><span>Fraude ou golpe</span></label>
+                  <label class="choice-card"><input type="radio" name="violationType" value="desinformacao"><span>Desinformação</span></label>
+                  <label class="choice-card"><input type="radio" name="violationType" value="outro"><span>Outra situação</span></label>
+                </div>
+
+                <div class="form-row">
+                  <label class="field">
+                    <span>Onde ocorreu?</span>
+                    <select name="platformCategory" required>
+                      <option value="">Selecione</option>
+                      <option value="rede-social">Rede social</option>
+                      <option value="mensagens">Aplicativo de mensagens</option>
+                      <option value="jogos">Jogo ou comunidade gamer</option>
+                      <option value="trabalho-estudo">Trabalho ou estudo</option>
+                      <option value="site-email">Site ou e-mail</option>
+                      <option value="outro">Outro ambiente</option>
+                    </select>
+                  </label>
+                  <div class="field">
+                    <span>Qual foi o impacto percebido?</span>
+                    <div class="compact-options" data-required-group="impactLevel">
+                      <label><input type="radio" name="impactLevel" value="baixo"><span>Baixo</span></label>
+                      <label><input type="radio" name="impactLevel" value="moderado"><span>Moderado</span></label>
+                      <label><input type="radio" name="impactLevel" value="alto"><span>Alto</span></label>
+                      <label><input type="radio" name="impactLevel" value="nao-informado"><span>Prefiro não informar</span></label>
+                    </div>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="form-step" data-step="2" hidden>
+                <legend>Como é o seu uso da internet?</legend>
+                <p class="field-help">Essas faixas ajudam a identificar padrões sem identificar pessoas.</p>
+                <div class="form-row">
+                  <label class="field">
+                    <span>Faixa etária</span>
+                    <select name="ageRange" required>
+                      <option value="">Selecione</option>
+                      <option value="18-25">18 a 25 anos</option>
+                      <option value="26-30">26 a 30 anos</option>
+                      <option value="31-38">31 a 38 anos</option>
+                      <option value="38-45">38 a 45 anos</option>
+                      <option value="46-55">46 a 55 anos</option>
+                      <option value="acima-55">Acima de 55 anos</option>
+                      <option value="nao-informado">Prefiro não informar</option>
+                    </select>
+                  </label>
+                  <div class="field">
+                    <span>Período em que mais usa</span>
+                    <div class="compact-options" data-required-group="internetPeriod">
+                      <label><input type="radio" name="internetPeriod" value="manha"><span>Manhã</span></label>
+                      <label><input type="radio" name="internetPeriod" value="tarde"><span>Tarde</span></label>
+                      <label><input type="radio" name="internetPeriod" value="noite"><span>Noite</span></label>
+                      <label><input type="radio" name="internetPeriod" value="madrugada"><span>Madrugada</span></label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="field multi-field" data-min-one="usageReasons">
+                  <span>Por quais razões você usa a internet? <small>Marque quantas quiser</small></span>
+                  <div class="pill-options">
+                    <label><input type="checkbox" name="usageReasons" value="trabalho"><span>Trabalho</span></label>
+                    <label><input type="checkbox" name="usageReasons" value="estudo"><span>Estudo</span></label>
+                    <label><input type="checkbox" name="usageReasons" value="entretenimento"><span>Entretenimento</span></label>
+                    <label><input type="checkbox" name="usageReasons" value="comunicacao"><span>Comunicação</span></label>
+                    <label><input type="checkbox" name="usageReasons" value="servicos"><span>Serviços</span></label>
+                  </div>
+                </div>
+
+                <div class="field multi-field" data-min-one="mostUsedApps">
+                  <span>Quais tipos de aplicativos você mais usa?</span>
+                  <div class="pill-options">
+                    <label><input type="checkbox" name="mostUsedApps" value="mensagens"><span>Mensagens</span></label>
+                    <label><input type="checkbox" name="mostUsedApps" value="videos"><span>Vídeos</span></label>
+                    <label><input type="checkbox" name="mostUsedApps" value="trabalho"><span>Trabalho</span></label>
+                    <label><input type="checkbox" name="mostUsedApps" value="cursos"><span>Cursos</span></label>
+                    <label><input type="checkbox" name="mostUsedApps" value="jogos"><span>Jogos</span></label>
+                    <label><input type="checkbox" name="mostUsedApps" value="redes-sociais"><span>Redes sociais</span></label>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="form-step" data-step="3" hidden>
+                <legend>Você encontrou apoio?</legend>
+                <p class="field-help">As respostas ajudam a medir o acesso a redes de proteção.</p>
+
+                <div class="question-block" data-required-group="knowsReportingChannels">
+                  <p>Você sabe onde denunciar uma violação digital?</p>
+                  <div class="answer-options">
+                    <label><input type="radio" name="knowsReportingChannels" value="sim"><span>Sim</span></label>
+                    <label><input type="radio" name="knowsReportingChannels" value="nao"><span>Não</span></label>
+                    <label><input type="radio" name="knowsReportingChannels" value="nao-tenho-certeza"><span>Não tenho certeza</span></label>
+                  </div>
+                </div>
+
+                <div class="question-block" data-required-group="soughtSupport">
+                  <p>Você buscou algum tipo de apoio?</p>
+                  <div class="answer-options">
+                    <label><input type="radio" name="soughtSupport" value="sim"><span>Sim</span></label>
+                    <label><input type="radio" name="soughtSupport" value="nao"><span>Não</span></label>
+                    <label><input type="radio" name="soughtSupport" value="prefiro-nao-informar"><span>Prefiro não informar</span></label>
+                  </div>
+                </div>
+
+                <label class="consent-box">
+                  <input type="checkbox" name="privacyConsent" required>
+                  <span>
+                    <strong>Confirmo minha participação voluntária.</strong>
+                    Entendo que os dados serão analisados de forma agregada e não substituem uma denúncia oficial.
+                  </span>
+                </label>
+              </fieldset>
+
+              <div class="form-message" id="form-message" role="alert" aria-live="polite"></div>
+              <div class="form-actions">
+                <button class="button button-quiet" id="previous-step" type="button" hidden>Voltar</button>
+                <button class="button button-primary" id="next-step" type="button">Continuar</button>
+                <button class="button button-primary" id="submit-report" type="submit" hidden>Enviar relato anônimo</button>
+              </div>
+            </form>
+
+            <div class="form-success" id="form-success" hidden tabindex="-1">
+              <div class="success-icon" aria-hidden="true">✓</div>
+              <p class="eyebrow"><span></span>Resposta registrada</p>
+              <h3>Obrigado por contribuir.</h3>
+              <p>Seu relato já faz parte dos indicadores coletivos, sem identificação pessoal.</p>
+              <p class="protocol">Protocolo local: <strong id="success-protocol"></strong></p>
+              <div class="success-actions">
+                <button class="button button-primary" id="new-report" type="button">Enviar outra resposta</button>
+                <a class="text-link" href="#painel">Ver painel <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section dashboard-section" id="painel" aria-labelledby="dashboard-title">
+        <div class="dashboard-heading reveal">
+          <div>
+            <p class="eyebrow light"><span></span>Dashboard dinâmico</p>
+            <h2 id="dashboard-title">O que a rede está <em>sinalizando?</em></h2>
+            <p>Indicadores coletivos atualizados automaticamente. Nenhuma resposta individual é exibida.</p>
+          </div>
+          <button class="button button-outline-light" id="refresh-dashboard" type="button">Atualizar dados</button>
+        </div>
+
+        <div class="metrics-grid reveal">
+          <article class="metric-card metric-highlight">
+            <span>Relatos anônimos</span><strong id="metric-total">0</strong><small>Total coletado</small>
+          </article>
+          <article class="metric-card">
+            <span>Últimos 30 dias</span><strong id="metric-recent">0</strong><small>Respostas recentes</small>
+          </article>
+          <article class="metric-card">
+            <span>Sinal mais frequente</span><strong class="metric-text" id="metric-top-type">Sem dados</strong><small>Categoria principal</small>
+          </article>
+          <article class="metric-card">
+            <span>Buscaram apoio</span><strong id="metric-support">0%</strong><small>Entre as respostas</small>
+          </article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="chart-card chart-card-wide reveal">
+            <div class="chart-heading"><div><span>Tipos de violação</span><h3>Ocorrências percebidas</h3></div><span class="live-badge"><i></i>Agregado</span></div>
+            <div class="bar-chart" id="violations-chart"></div>
+          </article>
+
+          <article class="chart-card reveal reveal-delay-short">
+            <div class="chart-heading"><div><span>Conhecimento</span><h3>Sabe onde denunciar?</h3></div></div>
+            <div class="donut-layout">
+              <div class="donut" id="knowledge-donut"><span><strong id="knowledge-value">0%</strong><small>sabem</small></span></div>
+              <div class="donut-legend" id="knowledge-legend"></div>
+            </div>
+          </article>
+
+          <article class="chart-card chart-card-period reveal">
+            <div class="chart-heading"><div><span>Hábitos digitais</span><h3>Período de maior uso</h3></div></div>
+            <div class="bar-chart compact-chart" id="period-chart"></div>
+          </article>
+
+          <article class="chart-card chart-card-wide chart-card-trend reveal reveal-delay-short">
+            <div class="chart-heading"><div><span>Movimento recente</span><h3>Relatos nos últimos 14 dias</h3></div></div>
+            <div class="trend-chart" id="trend-chart" aria-label="Gráfico de relatos nos últimos 14 dias"></div>
+          </article>
+        </div>
+
+        <p class="dashboard-status" id="dashboard-status" aria-live="polite"></p>
+      </section>
+
+      <section class="section support-section" id="apoio" aria-labelledby="support-title">
+        <div class="section-heading reveal">
+          <p class="eyebrow"><span></span>Canais confiáveis</p>
+          <h2 id="support-title">Você não precisa lidar com isso <em>sozinho.</em></h2>
+          <p>Escolha o tipo de ajuda adequado à situação. Em risco imediato, procure os serviços de emergência da sua região.</p>
+        </div>
+
+        <div class="support-grid">
+          <a class="support-card support-official reveal" href="https://www.gov.br/pt-br/servicos/denunciar-violacao-de-direitos-humanos" target="_blank" rel="noreferrer">
+            <span class="support-tag">Canal público</span>
+            <strong>Disque 100</strong>
+            <p>Denúncias de violações de direitos humanos, com atendimento gratuito todos os dias.</p>
+            <span class="support-action">Acessar canal <i aria-hidden="true">↗</i></span>
+          </a>
+          <a class="support-card support-report reveal reveal-delay-short" href="https://denuncie.org.br" target="_blank" rel="noreferrer">
+            <span class="support-tag">Denúncia online</span>
+            <strong>SaferNet Brasil</strong>
+            <p>Canal para comunicar conteúdos e crimes contra os direitos humanos na internet.</p>
+            <span class="support-action">Conhecer o serviço <i aria-hidden="true">↗</i></span>
+          </a>
+          <a class="support-card support-care reveal" href="https://cvv.org.br" target="_blank" rel="noreferrer">
+            <span class="support-tag">Apoio emocional</span>
+            <strong>CVV · 188</strong>
+            <p>Conversa gratuita, sigilosa e anônima para quem precisa de apoio emocional.</p>
+            <span class="support-action">Buscar acolhimento <i aria-hidden="true">↗</i></span>
+          </a>
+          <a class="support-card support-learn reveal reveal-delay-short" href="https://cartilha.cert.br" target="_blank" rel="noreferrer">
+            <span class="support-tag">Prevenção</span>
+            <strong>CERT.br</strong>
+            <p>Cartilha gratuita sobre golpes, contas, privacidade e segurança na internet.</p>
+            <span class="support-action">Acessar cartilha <i aria-hidden="true">↗</i></span>
+          </a>
+        </div>
+
+        <div class="disclaimer reveal">
+          <strong>Importante</strong>
+          <p>O Direito em Rede é uma iniciativa acadêmica de conscientização. Não oferece atendimento de emergência, investigação, aconselhamento jurídico ou psicológico.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-brand">
+        <a class="brand brand-light" href="#topo"><span>Direito <strong>em Rede</strong></span></a>
+        <p>Tecnologia e informação a serviço de ambientes digitais mais seguros e inclusivos.</p>
+      </div>
+      <div class="footer-meta">
+        <span>Projeto Extensionista · Tema Integrador V</span>
+        <span>Alinhado ao ODS 16 · Agenda 2030</span>
+      </div>
+      <a class="back-top" href="#topo">Voltar ao topo ↑</a>
+    </footer>
+
+    <dialog class="connection-dialog" id="connection-dialog" aria-labelledby="connection-title">
+      <form id="connection-form" method="dialog">
+        <div class="dialog-heading">
+          <p class="eyebrow"><span></span>Aplicativo Android</p>
+          <h2 id="connection-title">Conectar ao servidor</h2>
+          <p>Informe o endereço da API que guarda os relatos no MySQL. A senha do banco nunca fica no celular.</p>
+        </div>
+        <label class="field" for="api-url">
+          <span>Endereço da API</span>
+          <input id="api-url" name="apiUrl" type="url" inputmode="url" placeholder="http://192.168.0.10:3000" required>
+        </label>
+        <p class="dialog-message" id="connection-message" role="alert" aria-live="polite"></p>
+        <div class="dialog-actions">
+          <button class="button button-quiet" type="button" id="close-connection">Cancelar</button>
+          <button class="button button-primary" type="submit">Salvar e conectar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>

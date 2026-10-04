@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Direito em Rede</string>
+    <string name="title_activity_main">Direito em Rede</string>
+    <string name="package_name">br.com.direitoemrede.app</string>
+    <string name="custom_url_scheme">br.com.direitoemrede.app</string>
+</resources>

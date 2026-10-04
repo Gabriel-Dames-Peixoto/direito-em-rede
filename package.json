@@ -1,0 +1,27 @@
+{
+  "name": "direito-em-rede",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Aplicativo extensionista para conscientizacao e acompanhamento anonimo de violacoes de direitos digitais.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test --test-isolation=none --test-reporter=spec",
+    "android:add": "cap add android",
+    "android:sync": "cap sync android",
+    "android:open": "cap open android",
+    "android:run": "cap run android"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.5.2",
+    "@capacitor/core": "^8.5.2",
+    "mysql2": "^3.23.4"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.5.2"
+  }
+}
