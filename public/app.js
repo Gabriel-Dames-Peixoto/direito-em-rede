@@ -26,7 +26,7 @@ const labelMap = {
 
 const isNativeApp = globalThis.Capacitor?.isNativePlatform?.() ?? false;
 const isDirectFile = window.location.protocol === "file:";
-const DEFAULT_NATIVE_API_URL = "http://192.168.200.35:3000";
+const DEFAULT_NATIVE_API_URL = "http://192.168.200.38:3000";
 let apiBaseUrl = "";
 
 if (isNativeApp) {
