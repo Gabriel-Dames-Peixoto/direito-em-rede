@@ -3,10 +3,6 @@
   "appName": "Direito em Rede",
   "webDir": "public",
   "server": {
-    "androidScheme": "https",
-    "cleartext": true
-  },
-  "android": {
-    "allowMixedContent": true
+    "androidScheme": "https"
   }
 }

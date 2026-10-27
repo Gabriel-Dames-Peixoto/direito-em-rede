@@ -4,6 +4,12 @@ Aplicativo extensionista sobre direitos humanos no universo digital. A plataform
 
 O projeto está alinhado ao **ODS 16 - Paz, Justiça e Instituições Eficazes** da Agenda 2030.
 
+## Versão publicada
+
+- Site público: https://direito-em-rede.rightcove68.chatgpt.site
+- A produção utiliza HTTPS, Cloudflare Workers e D1 por meio do Sites.
+- O projeto Node.js e MySQL deste repositório continua disponível para desenvolvimento local.
+
 ## Funcionalidades
 
 - Conteúdo educativo sobre privacidade, liberdade de expressão, segurança e inclusão digital.
@@ -20,6 +26,7 @@ O projeto está alinhado ao **ODS 16 - Paz, Justiça e Instituições Eficazes**
 - HTML5, CSS3 e JavaScript.
 - Node.js para o servidor HTTP e a API REST.
 - MySQL 8 para persistência dos relatos.
+- Cloudflare Workers e D1 para a versão pública hospedada.
 - Capacitor para o aplicativo Android.
 - Node Test Runner para os testes automatizados.
 
@@ -100,9 +107,9 @@ pnpm android:sync
 pnpm android:open
 ```
 
-No emulador Android, configure a API como `http://10.0.2.2:3000`. Em um celular conectado à mesma rede do computador, toque em **Conexão** e informe o IPv4 do computador, como `http://192.168.0.10:3000`. Nesse cenário, configure `HOST=0.0.0.0` no `.env`.
+O aplicativo usa por padrão a API pública em `https://direito-em-rede.rightcove68.chatgpt.site`. O botão **Conexão** permite trocar o endereço para testes locais.
 
-Para gerar um APK, instale o Android Studio com Android SDK e JDK 21 e use **Build > Build APK(s)**. Antes de publicar, hospede a API em HTTPS, desative `cleartext` e `allowMixedContent` no `capacitor.config.json` e remova `usesCleartextTraffic` do manifesto Android.
+Para gerar um APK, instale o Android Studio com Android SDK e JDK 21 e use **Build > Build APK(s)**. O projeto já está configurado para HTTPS e bloqueia tráfego HTTP sem criptografia.
 
 ## Privacidade e ética
 

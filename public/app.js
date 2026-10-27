@@ -26,11 +26,18 @@ const labelMap = {
 
 const isNativeApp = globalThis.Capacitor?.isNativePlatform?.() ?? false;
 const isDirectFile = window.location.protocol === "file:";
-const DEFAULT_NATIVE_API_URL = "http://192.168.200.38:3000";
+const DEFAULT_NATIVE_API_URL = "https://direito-em-rede.rightcove68.chatgpt.site";
+const NATIVE_API_STORAGE_KEY = "direito-em-rede-api-url";
+const NATIVE_API_CONFIG_VERSION_KEY = "direito-em-rede-api-config-version";
+const NATIVE_API_CONFIG_VERSION = "2";
 let apiBaseUrl = "";
 
 if (isNativeApp) {
-  apiBaseUrl = localStorage.getItem("direito-em-rede-api-url") ?? DEFAULT_NATIVE_API_URL;
+  if (localStorage.getItem(NATIVE_API_CONFIG_VERSION_KEY) !== NATIVE_API_CONFIG_VERSION) {
+    localStorage.setItem(NATIVE_API_STORAGE_KEY, DEFAULT_NATIVE_API_URL);
+    localStorage.setItem(NATIVE_API_CONFIG_VERSION_KEY, NATIVE_API_CONFIG_VERSION);
+  }
+  apiBaseUrl = localStorage.getItem(NATIVE_API_STORAGE_KEY) ?? DEFAULT_NATIVE_API_URL;
 } else if (isDirectFile) {
   apiBaseUrl = "http://127.0.0.1:3000";
 }
@@ -398,7 +405,7 @@ connectionForm?.addEventListener("submit", (event) => {
       throw new Error("Endereço inválido");
     }
     apiBaseUrl = parsedUrl.href.replace(/\/$/, "");
-    localStorage.setItem("direito-em-rede-api-url", apiBaseUrl);
+    localStorage.setItem(NATIVE_API_STORAGE_KEY, apiBaseUrl);
     connectionDialog.close();
     loadDashboard();
   } catch {
