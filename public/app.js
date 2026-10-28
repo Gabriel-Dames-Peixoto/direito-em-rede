@@ -20,6 +20,7 @@ const labelMap = {
   sim: "Sim",
   nao: "Não",
   "nao-tenho-certeza": "Não tenho certeza",
+  "em-parte": "Em parte",
   "nao-informado": "Não informado",
   "prefiro-nao-informar": "Prefiro não informar"
 };
@@ -146,6 +147,9 @@ function createPayload(form) {
     mostUsedApps: formData.getAll("mostUsedApps"),
     knowsReportingChannels: formData.get("knowsReportingChannels"),
     soughtSupport: formData.get("soughtSupport"),
+    priorRightsKnowledge: formData.get("priorRightsKnowledge"),
+    likedSite: formData.get("likedSite"),
+    siteRating: Number(formData.get("siteRating")),
     impactLevel: formData.get("impactLevel"),
     privacyConsent: formData.has("privacyConsent")
   };

@@ -1,6 +1,6 @@
 {
   "name": "direito-em-rede",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Aplicativo extensionista para conscientizacao e acompanhamento anonimo de violacoes de direitos digitais.",

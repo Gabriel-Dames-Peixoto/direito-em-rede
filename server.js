@@ -50,6 +50,8 @@ export const OPTIONS = Object.freeze({
   mostUsedApps: ["mensagens", "videos", "trabalho", "cursos", "jogos", "redes-sociais"],
   reportingKnowledge: ["sim", "nao", "nao-tenho-certeza"],
   supportStatus: ["sim", "nao", "prefiro-nao-informar"],
+  priorKnowledge: ["sim", "em-parte", "nao"],
+  siteFeedback: ["sim", "em-parte", "nao"],
   impactLevels: ["baixo", "moderado", "alto", "nao-informado"]
 });
 
@@ -104,6 +106,9 @@ export function openDatabase(databasePath = DEFAULT_DATABASE_PATH) {
       most_used_apps TEXT NOT NULL,
       knows_reporting_channels TEXT NOT NULL,
       sought_support TEXT NOT NULL,
+      prior_rights_knowledge TEXT NOT NULL DEFAULT 'nao-informado',
+      liked_site TEXT NOT NULL DEFAULT 'nao-informado',
+      site_rating INTEGER NOT NULL DEFAULT 0,
       impact_level TEXT NOT NULL,
       created_at TEXT NOT NULL
     );
@@ -113,6 +118,20 @@ export function openDatabase(databasePath = DEFAULT_DATABASE_PATH) {
     CREATE INDEX IF NOT EXISTS idx_reports_violation_type
       ON reports (violation_type);
   `);
+
+  const reportColumns = new Set(
+    database.prepare("PRAGMA table_info(reports)").all().map((column) => column.name)
+  );
+  const missingColumns = [
+    ["prior_rights_knowledge", "TEXT NOT NULL DEFAULT 'nao-informado'"],
+    ["liked_site", "TEXT NOT NULL DEFAULT 'nao-informado'"],
+    ["site_rating", "INTEGER NOT NULL DEFAULT 0"]
+  ];
+  for (const [name, definition] of missingColumns) {
+    if (!reportColumns.has(name)) {
+      database.exec(`ALTER TABLE reports ADD COLUMN ${name} ${definition};`);
+    }
+  }
   return database;
 }
 
@@ -162,6 +181,16 @@ export function validateReport(payload) {
     errors
   );
   validateChoice(payload.soughtSupport, "supportStatus", "soughtSupport", errors);
+  validateChoice(
+    payload.priorRightsKnowledge,
+    "priorKnowledge",
+    "priorRightsKnowledge",
+    errors
+  );
+  validateChoice(payload.likedSite, "siteFeedback", "likedSite", errors);
+  if (!Number.isInteger(payload.siteRating) || payload.siteRating < 1 || payload.siteRating > 5) {
+    errors.siteRating = "Escolha uma nota de 1 a 5.";
+  }
   validateChoice(payload.impactLevel, "impactLevels", "impactLevel", errors);
 
   if (payload.privacyConsent !== true) {
@@ -182,6 +211,9 @@ function createReportRecord(payload) {
     mostUsedApps: JSON.stringify(payload.mostUsedApps),
     knowsReportingChannels: payload.knowsReportingChannels,
     soughtSupport: payload.soughtSupport,
+    priorRightsKnowledge: payload.priorRightsKnowledge,
+    likedSite: payload.likedSite,
+    siteRating: payload.siteRating,
     impactLevel: payload.impactLevel,
     createdAt: new Date().toISOString()
   };
@@ -194,11 +226,13 @@ export function insertReport(database, payload) {
     INSERT INTO reports (
       id, violation_type, platform_category, age_range, internet_period,
       usage_reasons, most_used_apps, knows_reporting_channels,
-      sought_support, impact_level, created_at
+      sought_support, prior_rights_knowledge, liked_site, site_rating,
+      impact_level, created_at
     ) VALUES (
       :id, :violationType, :platformCategory, :ageRange, :internetPeriod,
       :usageReasons, :mostUsedApps, :knowsReportingChannels,
-      :soughtSupport, :impactLevel, :createdAt
+      :soughtSupport, :priorRightsKnowledge, :likedSite, :siteRating,
+      :impactLevel, :createdAt
     )
   `).run(report);
 
@@ -213,7 +247,10 @@ function countBy(rows, field) {
   }
   return [...counts.entries()]
     .map(([label, count]) => ({ label, count }))
-    .sort((first, second) => second.count - first.count || first.label.localeCompare(second.label));
+    .sort(
+      (first, second) =>
+        second.count - first.count || String(first.label).localeCompare(String(second.label))
+    );
 }
 
 function countJsonValues(rows, field) {
@@ -261,6 +298,7 @@ function createDailyTrend(rows, days = 14) {
 function summarizeRows(rows) {
   const normalizedRows = rows.map((row) => ({
     ...row,
+    site_rating: Number(row.site_rating ?? 0),
     created_at: row.created_at instanceof Date ? row.created_at.toISOString() : String(row.created_at)
   }));
 
@@ -269,17 +307,29 @@ function summarizeRows(rows) {
   const last30Days = normalizedRows.filter((row) => Date.parse(row.created_at) >= thirtyDaysAgo).length;
   const byViolationType = countBy(normalizedRows, "violation_type");
   const soughtSupportCount = normalizedRows.filter((row) => row.sought_support === "sim").length;
+  const ratedRows = normalizedRows.filter((row) => row.site_rating >= 1 && row.site_rating <= 5);
+  const averageSiteRating = ratedRows.length
+    ? Math.round((ratedRows.reduce((sum, row) => sum + row.site_rating, 0) / ratedRows.length) * 10) / 10
+    : null;
 
   return {
     total,
     last30Days,
     topViolationType: byViolationType[0]?.label ?? null,
     supportRate: total === 0 ? 0 : Math.round((soughtSupportCount / total) * 100),
+    averageSiteRating,
+    siteRatingCount: ratedRows.length,
     byViolationType,
     byPlatformCategory: countBy(normalizedRows, "platform_category"),
     byAgeRange: countBy(normalizedRows, "age_range"),
     byInternetPeriod: countBy(normalizedRows, "internet_period"),
     byReportingKnowledge: countBy(normalizedRows, "knows_reporting_channels"),
+    byPriorRightsKnowledge: countBy(normalizedRows, "prior_rights_knowledge"),
+    byLikedSite: countBy(normalizedRows, "liked_site"),
+    bySiteRating: countBy(
+      normalizedRows.filter((row) => row.site_rating !== 0),
+      "site_rating"
+    ),
     byImpactLevel: countBy(normalizedRows, "impact_level"),
     byMostUsedApp: countJsonValues(normalizedRows, "most_used_apps"),
     byUsageReason: countJsonValues(normalizedRows, "usage_reasons"),
@@ -298,6 +348,9 @@ export function getDashboardSummary(database) {
       most_used_apps,
       knows_reporting_channels,
       sought_support,
+      prior_rights_knowledge,
+      liked_site,
+      site_rating,
       impact_level,
       created_at
     FROM reports
@@ -444,8 +497,8 @@ function createMySqlRepository() {
     queueLimit: 0
   });
 
-  const readyPromise = pool.execute(`
-    CREATE TABLE IF NOT EXISTS reports (
+  const readyPromise = (async () => {
+    await pool.execute(`CREATE TABLE IF NOT EXISTS reports (
       id CHAR(36) PRIMARY KEY,
       violation_type VARCHAR(40) NOT NULL,
       platform_category VARCHAR(40) NOT NULL,
@@ -455,12 +508,27 @@ function createMySqlRepository() {
       most_used_apps JSON NOT NULL,
       knows_reporting_channels VARCHAR(30) NOT NULL,
       sought_support VARCHAR(30) NOT NULL,
+      prior_rights_knowledge VARCHAR(20) NOT NULL DEFAULT 'nao-informado',
+      liked_site VARCHAR(20) NOT NULL DEFAULT 'nao-informado',
+      site_rating TINYINT UNSIGNED NOT NULL DEFAULT 0,
       impact_level VARCHAR(20) NOT NULL,
       created_at DATETIME(3) NOT NULL,
       INDEX idx_reports_created_at (created_at),
       INDEX idx_reports_violation_type (violation_type)
-    )
-  `);
+    )`);
+
+    for (const definition of [
+      "prior_rights_knowledge VARCHAR(20) NOT NULL DEFAULT 'nao-informado'",
+      "liked_site VARCHAR(20) NOT NULL DEFAULT 'nao-informado'",
+      "site_rating TINYINT UNSIGNED NOT NULL DEFAULT 0"
+    ]) {
+      try {
+        await pool.execute(`ALTER TABLE reports ADD COLUMN ${definition}`);
+      } catch (error) {
+        if (error?.code !== "ER_DUP_FIELDNAME") throw error;
+      }
+    }
+  })();
 
   return {
     driver: "mysql",
@@ -476,8 +544,9 @@ function createMySqlRepository() {
         INSERT INTO reports (
           id, violation_type, platform_category, age_range, internet_period,
           usage_reasons, most_used_apps, knows_reporting_channels,
-          sought_support, impact_level, created_at
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+          sought_support, prior_rights_knowledge, liked_site, site_rating,
+          impact_level, created_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       `, [
         report.id,
         report.violationType,
@@ -488,6 +557,9 @@ function createMySqlRepository() {
         report.mostUsedApps,
         report.knowsReportingChannels,
         report.soughtSupport,
+        report.priorRightsKnowledge,
+        report.likedSite,
+        report.siteRating,
         report.impactLevel,
         mysqlCreatedAt
       ]);
@@ -505,6 +577,9 @@ function createMySqlRepository() {
           most_used_apps,
           knows_reporting_channels,
           sought_support,
+          prior_rights_knowledge,
+          liked_site,
+          site_rating,
           impact_level,
           created_at
         FROM reports

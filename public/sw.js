@@ -1,4 +1,4 @@
-const CACHE_NAME = "direito-em-rede-v2";
+const CACHE_NAME = "direito-em-rede-v3";
 const APP_SHELL = ["/", "/styles.css", "/app.js", "/icon.svg", "/manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {

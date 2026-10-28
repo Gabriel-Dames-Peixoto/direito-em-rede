@@ -852,7 +852,7 @@ svg {
 
 .progress-track span {
   display: block;
-  width: 33.333%;
+  width: 25%;
   height: 100%;
   background: var(--coral);
   border-radius: inherit;
@@ -1086,6 +1086,58 @@ select:focus {
 }
 
 .answer-options span { background: var(--white); }
+
+.rating-options {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.rating-options label {
+  position: relative;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.rating-options input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.rating-options span {
+  display: flex;
+  min-height: 62px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--ink-soft);
+  background: var(--white);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  transition: background 160ms ease, border 160ms ease, transform 160ms ease;
+}
+
+.rating-options strong {
+  color: var(--ink);
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.25rem;
+}
+
+.rating-options small { font-size: 0.66rem; }
+
+.rating-options input:checked + span {
+  background: var(--yellow-light);
+  border-color: var(--yellow);
+  transform: translateY(-2px);
+}
+
+.rating-options input:focus-visible + span {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
 
 .consent-box {
   display: grid;
@@ -1606,6 +1658,8 @@ progress::-moz-progress-bar { background: var(--coral); border-radius: 999px; }
   .form-progress li { font-size: 0; }
   .form-progress li span { font-size: 0.76rem; }
   .choice-grid { grid-template-columns: 1fr 1fr; }
+  .rating-options small { display: none; }
+  .rating-options span { min-height: 52px; }
   .choice-card span { min-height: 64px; padding: 9px; font-size: 0.71rem; }
   .form-row { grid-template-columns: 1fr; }
   .form-actions { justify-content: stretch; }

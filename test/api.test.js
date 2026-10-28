@@ -14,6 +14,9 @@ const validReport = {
   mostUsedApps: ["mensagens", "redes-sociais"],
   knowsReportingChannels: "nao-tenho-certeza",
   soughtSupport: "nao",
+  priorRightsKnowledge: "em-parte",
+  likedSite: "sim",
+  siteRating: 5,
   impactLevel: "moderado",
   privacyConsent: true
 };
@@ -110,6 +113,9 @@ test("registra relato anonimo e atualiza apenas os agregados", async () => {
   assert.equal(dashboard.total, 1);
   assert.equal(dashboard.topViolationType, "cyberbullying");
   assert.deepEqual(dashboard.byAgeRange, [{ label: "18-25", count: 1 }]);
+  assert.equal(dashboard.averageSiteRating, 5);
+  assert.deepEqual(dashboard.byPriorRightsKnowledge, [{ label: "em-parte", count: 1 }]);
+  assert.deepEqual(dashboard.byLikedSite, [{ label: "sim", count: 1 }]);
   assert.equal("reports" in dashboard, false);
 });
 
