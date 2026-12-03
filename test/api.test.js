@@ -125,10 +125,78 @@ test("serve a interface e o manifesto da PWA", async () => {
   assert.equal(pageResponse.status, 200);
   assert.match(page, /Direito em Rede/);
   assert.match(page, /Relato anônimo/);
+  assert.match(page, /https:\/\/direito-em-rede\.rightcove68\.chatgpt\.site\/admin/);
 
   const manifestResponse = await fetch(`${baseUrl}/manifest.webmanifest`);
   const manifest = await manifestResponse.json();
   assert.equal(manifestResponse.status, 200);
   assert.equal(manifest.name, "Direito em Rede");
   assert.equal(manifest.display, "standalone");
+});
+
+test("CORS autoriza o GitHub Pages sem liberar outras origens", async () => {
+  const allowed = "https://gabriel-dames-peixoto.github.io";
+  for (const [origin, expected] of [[allowed, allowed], ["https://example.com", null]]) {
+    const responses = await Promise.all([
+      fetch(`${baseUrl}/api/dashboard`, { headers: { Origin: origin } }),
+      fetch(`${baseUrl}/api/reports`, {
+        method: "OPTIONS",
+        headers: { Origin: origin, "Access-Control-Request-Method": "POST" }
+      })
+    ]);
+    assert.deepEqual(responses.map(response => response.status), [200, 204]);
+    for (const response of responses) {
+      assert.equal(response.headers.get("access-control-allow-origin"), expected);
+      assert.match(response.headers.get("vary"), /Origin/);
+    }
+  }
+});
+
+test("rejeita campos inesperados e corpos acima do limite", async () => {
+  const post = (body, options = {}) => fetch(`${baseUrl}/api/reports`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body,
+    ...options
+  });
+  const unexpected = await post(JSON.stringify({ ...validReport, website: true }));
+  assert.equal(unexpected.status, 422);
+
+  const oversized = await post(JSON.stringify("a".repeat(33_000)));
+  assert.equal(oversized.status, 413);
+  assert.match((await oversized.json()).error, /grande/);
+
+  const stream = new ReadableStream({
+    start(controller) {
+      controller.enqueue(new Uint8Array(33_000));
+      controller.close();
+    }
+  });
+  const chunked = await post(stream, { duplex: "half" });
+  assert.equal(chunked.status, 413);
+});
+
+test("limita envios em sequência e preserva a contagem registrada", async () => {
+  const isolatedApp = createApplication({ databasePath: ":memory:" });
+  await new Promise((resolve) => isolatedApp.server.listen(0, "127.0.0.1", resolve));
+  const url = `http://127.0.0.1:${isolatedApp.server.address().port}`;
+  try {
+    for (let attempt = 0; attempt < 13; attempt += 1) {
+      const response = await fetch(`${url}/api/reports`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Forwarded-For": `192.0.2.${attempt + 1}`
+        },
+        body: JSON.stringify(validReport)
+      });
+      assert.equal(response.status, attempt < 12 ? 201 : 429);
+      if (response.status === 429) assert.ok(Number(response.headers.get("retry-after")) > 0);
+      await response.json();
+    }
+    const dashboard = await fetch(`${url}/api/dashboard`);
+    assert.equal((await dashboard.json()).total, 12);
+  } finally {
+    await isolatedApp.close();
+  }
 });
