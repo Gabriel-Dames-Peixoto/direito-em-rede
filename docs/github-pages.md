@@ -1,17 +1,11 @@
 # Migração gratuita para o GitHub Pages
 
-## Estado
+## Publicação
 
-Preparação de código, sem mudança do site em produção. O repositório permanece privado e nenhuma assinatura ou serviço pago foi contratado.
+A interface pública está no ar em https://gabriel-dames-peixoto.github.io/direito-em-rede/.
+O repositório é público e o GitHub Pages publica a pasta `public/` por GitHub Actions. A [primeira publicação](https://github.com/Gabriel-Dames-Peixoto/direito-em-rede/actions/runs/47109068003) foi concluída em 03/12/2026.
 
-A interface será publicada em https://gabriel-dames-peixoto.github.io/direito-em-rede/.
-O formulário e o painel continuarão usando a API existente em https://direito-em-rede.rightcove68.chatgpt.site.
-
-## Pendências antes da publicação
-
-1. Tornar o repositório público, conforme autorização do responsável, para publicar sem upgrade.
-2. Em Settings > Pages, selecionar GitHub Actions como Source e integrar esta alteração em main. Se o push ocorrer antes da configuração, executar o workflow manualmente.
-3. Conferir o endereço retornado pelo deploy, a PWA, os indicadores públicos e o link para a Área do responsável.
+Mudanças em `public/` ou no workflow em `main` acionam uma nova publicação. Para publicar manualmente, abra Actions, selecione **Publicar no GitHub Pages** e execute em `main`.
 
 ## API e banco preservados
 
