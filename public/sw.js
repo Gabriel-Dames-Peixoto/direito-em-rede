@@ -1,6 +1,6 @@
 const CACHE_PREFIX = `direito-em-rede:${self.registration.scope}`;
-const CACHE_NAME = `${CACHE_PREFIX}v4`;
-const APP_SHELL = ["./", "./styles.css", "./app.js", "./icon.svg", "./manifest.webmanifest"]
+const CACHE_NAME = `${CACHE_PREFIX}v5`;
+const APP_SHELL = ["./", "./styles.css", "./app.js?v=2", "./icon.svg", "./manifest.webmanifest"]
   .map((asset) => new URL(asset, self.registration.scope).href);
 
 self.addEventListener("install", (event) => {
