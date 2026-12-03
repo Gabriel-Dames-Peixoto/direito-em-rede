@@ -27,11 +27,12 @@ const labelMap = {
 
 const isNativeApp = globalThis.Capacitor?.isNativePlatform?.() ?? false;
 const isDirectFile = window.location.protocol === "file:";
+const isGitHubPages = window.location.hostname === "gabriel-dames-peixoto.github.io";
 const DEFAULT_NATIVE_API_URL = "https://direito-em-rede.rightcove68.chatgpt.site";
 const NATIVE_API_STORAGE_KEY = "direito-em-rede-api-url";
 const NATIVE_API_CONFIG_VERSION_KEY = "direito-em-rede-api-config-version";
 const NATIVE_API_CONFIG_VERSION = "2";
-let apiBaseUrl = "";
+let apiBaseUrl = isGitHubPages ? DEFAULT_NATIVE_API_URL : "";
 
 if (isNativeApp) {
   if (localStorage.getItem(NATIVE_API_CONFIG_VERSION_KEY) !== NATIVE_API_CONFIG_VERSION) {
