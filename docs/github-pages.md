@@ -9,10 +9,9 @@ O formulário e o painel continuarão usando a API existente em https://direito-
 
 ## Pendências antes da publicação
 
-1. Revisar o histórico e tornar o repositório público, conforme autorização do responsável, para publicar sem upgrade.
-2. Liberar a origem `https://gabriel-dames-peixoto.github.io` na API atualmente hospedada no Sites. O teste de 03/12/2026 retornou HTTP 204 para OPTIONS, mas sem `Access-Control-Allow-Origin`. O navegador bloqueará a integração enquanto isso não for corrigido.
-3. Em Settings > Pages, selecionar GitHub Actions como Source e integrar esta alteração em main. O workflow também pode ser acionado manualmente.
-4. Verificar o site no endereço retornado pelo deploy, a instalação da PWA, o painel público e o link para a Área do responsável. Testar envio somente em ambiente de teste ou com resposta real voluntária.
+1. Tornar o repositório público, conforme autorização do responsável, para publicar sem upgrade.
+2. Em Settings > Pages, selecionar GitHub Actions como Source e integrar esta alteração em main. Se o push ocorrer antes da configuração, executar o workflow manualmente.
+3. Conferir o endereço retornado pelo deploy, a PWA, os indicadores públicos e o link para a Área do responsável.
 
 ## API e banco preservados
 
@@ -33,7 +32,7 @@ Vary: Origin
 
 Preservar as origens já necessárias ao Android e aos testes locais. Não usar credenciais do banco no navegador, nem publicar dados individuais ou exportações do banco.
 
-Nesta preparação, o repositório de origem do Sites não pôde ser aberto: o endpoint Git retornou erro de resolução de nome. Portanto a correção de CORS ainda não foi aplicada nem validada em produção.
+Na versão 8 do Sites, o servidor recebeu a configuração de CORS para as chamadas do GitHub Pages e do Android. A verificação em produção confirmou o preflight, o painel público com os dados existentes e a exigência de login para consultar os registros individuais.
 
 ## Proteção do questionário
 
@@ -41,7 +40,7 @@ A API Node.js limita as tentativas de envio por origem de rede e por processo. A
 
 O formulário rejeita o preenchimento de um campo invisível usado por alguns robôs. O servidor Node.js limita o tamanho do envio e rejeita campos inesperados. Essas medidas reduzem o spam automático, mas não distinguem uma pessoa que escolheu suas respostas de outra que usou IA como ajuda.
 
-O Worker publicado pelo Sites precisa receber e validar seus próprios controles antes da migração. O Node.js neste repositório não executa no GitHub Pages.
+A versão 8 do Worker do Sites já limita tentativas de envio por origem de rede e por instância, sem gravar IP ou os contadores no banco. O Node.js deste repositório é usado para desenvolvimento e não executa no GitHub Pages.
 
 ## Publicação sem cobrança
 
