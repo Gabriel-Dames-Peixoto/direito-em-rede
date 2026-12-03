@@ -1,4 +1,4 @@
-import { randomUUID } from "node:crypto";
+import { createHmac, randomBytes, randomUUID } from "node:crypto";
 import { createReadStream, existsSync, mkdirSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import path from "node:path";
@@ -10,6 +10,9 @@ const PROJECT_ROOT = path.dirname(fileURLToPath(import.meta.url));
 const DEFAULT_PUBLIC_ROOT = path.join(PROJECT_ROOT, "public");
 const DEFAULT_DATABASE_PATH = path.join(PROJECT_ROOT, "data", "direito-em-rede.db");
 const MAX_BODY_BYTES = 32_768;
+const RATE_WINDOW_MS = 60_000;
+const MAX_REPORTS_PER_SOURCE = 12;
+const MAX_REPORT_ATTEMPTS = 240;
 
 const envPath = path.join(PROJECT_ROOT, ".env");
 if (existsSync(envPath)) {
@@ -68,6 +71,12 @@ const FORBIDDEN_FIELDS = new Set([
   "description",
   "descricao",
   "ip"
+]);
+
+const REPORT_FIELDS = new Set([
+  "violationType", "platformCategory", "ageRange", "internetPeriod",
+  "usageReasons", "mostUsedApps", "knowsReportingChannels", "soughtSupport",
+  "priorRightsKnowledge", "likedSite", "siteRating", "impactLevel", "privacyConsent"
 ]);
 
 const MIME_TYPES = new Map([
@@ -166,6 +175,8 @@ export function validateReport(payload) {
   const forbidden = Object.keys(payload).find((key) => FORBIDDEN_FIELDS.has(key.toLowerCase()));
   if (forbidden) {
     errors.form = "O relato nao pode conter dados pessoais nem texto livre.";
+  } else if (Object.keys(payload).some((key) => !REPORT_FIELDS.has(key))) {
+    errors.form = "A resposta contém campos que não fazem parte do questionário.";
   }
 
   validateChoice(payload.violationType, "violationTypes", "violationType", errors);
@@ -375,18 +386,22 @@ function readJsonBody(request) {
   return new Promise((resolve, reject) => {
     const chunks = [];
     let receivedBytes = 0;
+    let oversized = false;
 
     request.on("data", (chunk) => {
+      if (oversized) return;
       receivedBytes += chunk.length;
       if (receivedBytes > MAX_BODY_BYTES) {
+        oversized = true;
+        chunks.length = 0;
         reject(Object.assign(new Error("Payload muito grande."), { statusCode: 413 }));
-        request.destroy();
         return;
       }
       chunks.push(chunk);
     });
 
     request.on("end", () => {
+      if (oversized) return;
       try {
         const text = Buffer.concat(chunks).toString("utf8");
         resolve(text ? JSON.parse(text) : {});
@@ -399,7 +414,40 @@ function readJsonBody(request) {
   });
 }
 
-const MOBILE_APP_ORIGINS = new Set([
+function createReportRateLimiter() {
+  const attempts = new Map();
+  let key = randomBytes(32);
+  let total = 0;
+  let resetsAt = Date.now() + RATE_WINDOW_MS;
+
+  const timer = setInterval(() => {
+    attempts.clear();
+    key = randomBytes(32);
+    total = 0;
+    resetsAt = Date.now() + RATE_WINDOW_MS;
+  }, RATE_WINDOW_MS).unref();
+
+  return {
+    retryAfter(remoteAddress) {
+      // Usa apenas o endereço do socket. Cabeçalhos do cliente não são confiáveis.
+      const source = createHmac("sha256", key).update(remoteAddress ?? "").digest("hex");
+      const count = attempts.get(source) ?? 0;
+      if (total >= MAX_REPORT_ATTEMPTS || count >= MAX_REPORTS_PER_SOURCE) {
+        return Math.max(1, Math.ceil((resetsAt - Date.now()) / 1000));
+      }
+      attempts.set(source, count + 1);
+      total += 1;
+      return 0;
+    },
+    close() {
+      clearInterval(timer);
+      attempts.clear();
+    }
+  };
+}
+
+const API_ORIGINS = new Set([
+  "https://gabriel-dames-peixoto.github.io",
   "capacitor://localhost",
   "http://localhost",
   "https://localhost"
@@ -420,12 +468,12 @@ function setApiCorsHeaders(request, response) {
   const remoteAddress = request.socket.remoteAddress;
   const isLoopbackRequest = ["127.0.0.1", "::1", "::ffff:127.0.0.1"].includes(remoteAddress);
   const isLocalFileRequest = origin === "null" && isLoopbackRequest;
-  if (!origin || (!MOBILE_APP_ORIGINS.has(origin) && !isLocalFileRequest)) return;
+  response.setHeader("Vary", "Origin");
+  if (!origin || (!API_ORIGINS.has(origin) && !isLocalFileRequest)) return;
 
   response.setHeader("Access-Control-Allow-Origin", origin);
   response.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
   response.setHeader("Access-Control-Allow-Headers", "Content-Type, Accept");
-  response.setHeader("Vary", "Origin");
 }
 
 function serveStaticFile(request, response, publicRoot, pathname) {
@@ -607,7 +655,8 @@ export function createApplication({
     ? createMySqlRepository()
     : createSqliteRepository(databasePath ?? process.env.DB_PATH ?? DEFAULT_DATABASE_PATH);
 
-  const server = createServer(async (request, response) => {
+  const reportRateLimiter = createReportRateLimiter();
+  const server = createServer({ headersTimeout: 15_000, requestTimeout: 30_000 }, async (request, response) => {
     setSecurityHeaders(response);
     const requestUrl = new URL(request.url ?? "/", "http://localhost");
 
@@ -640,8 +689,21 @@ export function createApplication({
     }
 
     if (request.method === "POST" && requestUrl.pathname === "/api/reports") {
-      if (!request.headers["content-type"]?.includes("application/json")) {
+      const retryAfter = reportRateLimiter.retryAfter(request.socket.remoteAddress);
+      if (retryAfter) {
+        response.setHeader("Retry-After", retryAfter);
+        sendJson(response, 429, { error: "Muitas tentativas de envio. Aguarde um minuto." });
+        return;
+      }
+
+      const contentType = request.headers["content-type"]?.split(";", 1)[0].trim().toLowerCase();
+      if (contentType !== "application/json") {
         sendJson(response, 415, { error: "Envie os dados em formato JSON." });
+        return;
+      }
+      if (Number(request.headers["content-length"]) > MAX_BODY_BYTES) {
+        response.setHeader("Connection", "close");
+        sendJson(response, 413, { error: "Payload muito grande." });
         return;
       }
 
@@ -664,6 +726,7 @@ export function createApplication({
         });
       } catch (error) {
         if (!response.headersSent) {
+          if (error.statusCode === 413) response.setHeader("Connection", "close");
           sendJson(response, error.statusCode ?? 500, {
             error: error.statusCode ? error.message : "Nao foi possivel registrar agora."
           });
@@ -686,6 +749,7 @@ export function createApplication({
     driver: repository.driver,
     ready: () => repository.ready(),
     close() {
+      reportRateLimiter.close();
       if (!server.listening) {
         return repository.close();
       }

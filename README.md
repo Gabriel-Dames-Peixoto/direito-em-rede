@@ -4,11 +4,19 @@ Aplicativo extensionista sobre direitos humanos no universo digital. A plataform
 
 O projeto está alinhado ao **ODS 16 - Paz, Justiça e Instituições Eficazes** da Agenda 2030.
 
-## Versão publicada
+## Hospedagem
 
-- Site público: https://direito-em-rede.rightcove68.chatgpt.site
-- A produção utiliza HTTPS, Cloudflare Workers e D1 por meio do Sites.
-- O projeto Node.js e MySQL deste repositório continua disponível para desenvolvimento local.
+A migração da interface para o GitHub Pages está preparada, mas ainda não foi concluída.
+
+- Site atualmente publicado: https://direito-em-rede.rightcove68.chatgpt.site
+- Endereço previsto após ativar o Pages: https://gabriel-dames-peixoto.github.io/direito-em-rede/
+- A API e o banco atuais permanecem no Sites (Cloudflare Workers e D1).
+- O Pages publica somente a pasta `public/`; servidor, banco e arquivos de configuração locais ficam fora do artefato.
+- O fluxo de publicação só executa em repositório público, evitando consumo de minutos de Actions de repositórios privados.
+- Nenhum serviço pago é necessário para hospedar a interface em um repositório público.
+
+Consulte [o procedimento de migração e as pendências](docs/github-pages.md) antes de ativar a publicação.
+O projeto Node.js e MySQL continua disponível para desenvolvimento local.
 
 ## Funcionalidades
 

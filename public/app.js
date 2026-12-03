@@ -27,11 +27,12 @@ const labelMap = {
 
 const isNativeApp = globalThis.Capacitor?.isNativePlatform?.() ?? false;
 const isDirectFile = window.location.protocol === "file:";
+const isGitHubPages = window.location.hostname === "gabriel-dames-peixoto.github.io";
 const DEFAULT_NATIVE_API_URL = "https://direito-em-rede.rightcove68.chatgpt.site";
 const NATIVE_API_STORAGE_KEY = "direito-em-rede-api-url";
 const NATIVE_API_CONFIG_VERSION_KEY = "direito-em-rede-api-config-version";
 const NATIVE_API_CONFIG_VERSION = "2";
-let apiBaseUrl = "";
+let apiBaseUrl = isGitHubPages ? DEFAULT_NATIVE_API_URL : "";
 
 if (isNativeApp) {
   if (localStorage.getItem(NATIVE_API_CONFIG_VERSION_KEY) !== NATIVE_API_CONFIG_VERSION) {
@@ -158,6 +159,11 @@ function createPayload(form) {
 reportForm?.addEventListener("submit", async (event) => {
   event.preventDefault();
 
+  if (reportForm.elements.namedItem("website")?.value) {
+    formMessage.textContent = "Não foi possível validar o envio. Reabra o formulário e tente novamente.";
+    return;
+  }
+
   for (let step = 1; step <= formSteps.length; step += 1) {
     if (!validateStep(step, false)) {
       showStep(step);
@@ -176,10 +182,11 @@ reportForm?.addEventListener("submit", async (event) => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(createPayload(reportForm))
     });
-    const body = await response.json();
+    const body = await response.json().catch(() => null);
     if (!response.ok) {
-      throw new Error(body.error ?? "Não foi possível registrar a resposta.");
+      throw new Error(body?.error ?? "Não foi possível registrar a resposta. Tente novamente em instantes.");
     }
+    if (!body?.protocol) throw new Error("O servidor não confirmou o registro da resposta.");
 
     document.querySelector("#success-protocol").textContent = body.protocol;
     reportForm.hidden = true;
@@ -188,7 +195,7 @@ reportForm?.addEventListener("submit", async (event) => {
     formSuccess.focus();
     await loadDashboard();
   } catch (error) {
-    formMessage.textContent = `${error.message} Tente novamente em instantes.`;
+    formMessage.textContent = error.message || "Não foi possível enviar. Tente novamente em instantes.";
   } finally {
     submitButton.disabled = false;
     submitButton.textContent = "Enviar relato anônimo";
