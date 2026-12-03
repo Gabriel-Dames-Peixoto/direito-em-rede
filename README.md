@@ -6,17 +6,12 @@ O projeto está alinhado ao **ODS 16 - Paz, Justiça e Instituições Eficazes**
 
 ## Hospedagem
 
-A migração da interface para o GitHub Pages está preparada, mas ainda não foi concluída.
+- Site público: https://gabriel-dames-peixoto.github.io/direito-em-rede/
+- Área do responsável: https://direito-em-rede.rightcove68.chatgpt.site/admin
+- A API e o banco continuam no Sites com Cloudflare Workers e D1.
+- A publicação gratuita no GitHub Pages usa a pasta `public/`.
 
-- Site atualmente publicado: https://direito-em-rede.rightcove68.chatgpt.site
-- Endereço previsto após ativar o Pages: https://gabriel-dames-peixoto.github.io/direito-em-rede/
-- A API e o banco atuais permanecem no Sites (Cloudflare Workers e D1).
-- O Pages publica somente a pasta `public/`; servidor, banco e arquivos de configuração locais ficam fora do artefato.
-- O fluxo de publicação só executa em repositório público, evitando consumo de minutos de Actions de repositórios privados.
-- Nenhum serviço pago é necessário para hospedar a interface em um repositório público.
-
-Consulte [o procedimento de migração e as pendências](docs/github-pages.md) antes de ativar a publicação.
-O projeto Node.js e MySQL continua disponível para desenvolvimento local.
+Consulte [como a publicação funciona](docs/github-pages.md). O projeto Node.js e MySQL continua disponível para desenvolvimento local.
 
 ## Funcionalidades
 
